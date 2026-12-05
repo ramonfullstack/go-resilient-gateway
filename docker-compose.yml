@@ -1,0 +1,24 @@
+services:
+  upstream:
+    build:
+      context: .
+      args:
+        CMD: flaky-upstream
+    environment:
+      FAIL_RATE: "0.3"
+      LATENCY: 50ms
+      LISTEN_ADDR: ":9090"
+
+  gateway:
+    build:
+      context: .
+      args:
+        CMD: gateway
+    depends_on: [upstream]
+    ports:
+      - "8080:8080"
+    environment:
+      UPSTREAM_URL: http://upstream:9090
+      RETRY_MAX_ATTEMPTS: "3"
+      BREAKER_FAILURES: "5"
+      BREAKER_OPEN_TIMEOUT: 10s
