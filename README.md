@@ -4,7 +4,7 @@
 
 An HTTP gateway in Go that keeps a flaky upstream usable. Standard library only, no dependencies.
 
-**Live demo:** DEMO_URL. Run the retry, circuit breaker and idempotency scenarios in the browser and watch every attempt.
+**Live demo:** [go-resilient-gateway.vercel.app](https://go-resilient-gateway.vercel.app). Run the retry, circuit breaker and idempotency scenarios in the browser and watch every attempt.
 
 | Concern | What the gateway does |
 |---|---|
