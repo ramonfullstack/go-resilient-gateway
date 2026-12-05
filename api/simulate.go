@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/ramonfullstack/go-resilient-gateway/internal/demo"
+	"github.com/ramonfullstack/go-resilient-gateway/demo"
 )
 
 // Handler runs one demo scenario and returns its timeline as JSON.

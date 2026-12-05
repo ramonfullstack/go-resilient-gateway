@@ -31,6 +31,7 @@ cmd/gateway         the gateway binary (graceful shutdown on SIGTERM)
 cmd/flaky-upstream  an unreliable upstream for local testing
 cmd/demo-server     serves the live demo locally
 api/simulate.go     the Vercel Go function behind the live demo
+demo/               scripted scenarios on a virtual clock (public, so the Vercel function can import it)
 internal/
   breaker           consecutive-failure circuit breaker with generations
   retry             retry policy: capped exponential backoff, full jitter
@@ -39,7 +40,6 @@ internal/
   proxy             forwarder: per-attempt timeout, retry classification
   metrics           Prometheus text-format registry (counters, gauges, histograms)
   server            wiring, health, readiness, request ID, access log
-  demo              scripted scenarios on a virtual clock
 ```
 
 ## Design decisions
@@ -100,7 +100,7 @@ Invalid configuration fails at startup, with every problem listed at once.
 
 ## About the live demo
 
-Vercel runs Go as serverless functions, which cannot host a long-running gateway. So the demo runs a scripted scenario per request instead. `internal/demo` builds the same gateway that `cmd/gateway` runs and sends requests through it, in process, to an unreliable upstream. Time is virtual: backoff and open-circuit waits advance a clock instead of sleeping, so a 10-second outage replays in milliseconds, and a seed makes every run reproducible.
+Vercel runs Go as serverless functions, which cannot host a long-running gateway. So the demo runs a scripted scenario per request instead. `demo` builds the same gateway that `cmd/gateway` runs and sends requests through it, in process, to an unreliable upstream. Time is virtual: backoff and open-circuit waits advance a clock instead of sleeping, so a 10-second outage replays in milliseconds, and a seed makes every run reproducible.
 
 ## Limits and next steps
 
